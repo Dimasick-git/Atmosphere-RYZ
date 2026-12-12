@@ -89,6 +89,10 @@
 #include "offsets/2250_exfat.h"
 #include "offsets/2300.h"
 #include "offsets/2300_exfat.h"
+#include "offsets/2350.h"
+#include "offsets/2350_exfat.h"
+#include "offsets/2360.h"
+#include "offsets/2360_exfat.h"
 #include "../utils/fatal.h"
 
 #define GET_OFFSET_STRUCT_NAME(vers) g_offsets##vers
@@ -189,6 +193,10 @@ DEFINE_OFFSET_STRUCT(_2250);
 DEFINE_OFFSET_STRUCT(_2250_EXFAT);
 DEFINE_OFFSET_STRUCT(_2300);
 DEFINE_OFFSET_STRUCT(_2300_EXFAT);
+DEFINE_OFFSET_STRUCT(_2350);
+DEFINE_OFFSET_STRUCT(_2350_EXFAT);
+DEFINE_OFFSET_STRUCT(_2360);
+DEFINE_OFFSET_STRUCT(_2360_EXFAT);
 
 const fs_offsets_t *get_fs_offsets(enum FS_VER version) {
     switch (version) {
@@ -338,6 +346,14 @@ const fs_offsets_t *get_fs_offsets(enum FS_VER version) {
             return &(GET_OFFSET_STRUCT_NAME(_2300));
         case FS_VER_23_0_0_EXFAT:
             return &(GET_OFFSET_STRUCT_NAME(_2300_EXFAT));
+        case FS_VER_23_5_0:
+            return &(GET_OFFSET_STRUCT_NAME(_2350));
+        case FS_VER_23_5_0_EXFAT:
+            return &(GET_OFFSET_STRUCT_NAME(_2350_EXFAT));
+        case FS_VER_23_6_0:
+            return &(GET_OFFSET_STRUCT_NAME(_2360));
+        case FS_VER_23_6_0_EXFAT:
+            return &(GET_OFFSET_STRUCT_NAME(_2360_EXFAT));
         default:
             fatal_abort(Fatal_UnknownVersion);
     }
