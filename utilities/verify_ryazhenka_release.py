@@ -17,6 +17,11 @@ def verify(archive_path):
         return tuple(int(re.search(r'^#define ' + prefix + '_' + part + r'\s+(\d+)$', header, re.M).group(1))
                      for part in ("MAJOR", "MINOR", "MICRO"))
 
+    # Atmosphere-NX/Atmosphere#2925: the original 23.6.0 NAND accessor pointed to the game card.
+    fs = (root / "emummc/source/FS/offsets/2360.h").read_text()
+    if not re.search(r"^#define FS_OFFSET_2360_SDMMC_ACCESSOR_NAND\s+0x1B5E70\b", fs, re.M):
+        raise ValueError("Check the HOS 23.6.0 emuMMC NAND accessor before packaging")
+
     with zipfile.ZipFile(archive_path) as archive:
         bad_file = archive.testzip()
         if bad_file is not None:
@@ -45,6 +50,8 @@ def verify(archive_path):
             if data[:4] != b"KIP1" or hashlib.sha256(data).digest() != package[meta + 16:meta + 48]:
                 raise ValueError("Invalid embedded KIP or hash: " + str(index))
 
+        if entries["emummc"] != (root / "emummc/emummc_unpacked.kip").read_bytes():
+            raise ValueError("Package contains a different emuMMC build")
         if entries["fusee"] != payload:
             raise ValueError("Fusee and reboot payload do not match")
         if package[0x400000:0x7C0000] != (root / "img/splash.bin").read_bytes():
