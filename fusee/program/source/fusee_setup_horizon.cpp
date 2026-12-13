@@ -596,6 +596,9 @@ namespace ams::nxboot {
 
             /* Parse usb setting from system_settings.ini */
             {
+                /* Request SuperSpeed by default. A user's explicit setting (including
+                 * the CFW Tuner switch) still takes precedence on the next boot. */
+                storage_ctx.flags[0] |= secmon::SecureMonitorConfigurationFlag_ForceEnableUsb30;
                 IniSectionList sections;
                 if (ParseIniSafe(sections, "sdmc:/atmosphere/config/system_settings.ini")) {
                     for (const auto &section : sections) {
@@ -607,7 +610,9 @@ namespace ams::nxboot {
                         /* Handle individual fields. */
                         for (const auto &entry : section.kv_list) {
                             if (std::strcmp(entry.key, "usb30_force_enabled") == 0) {
-                                if (std::strcmp(entry.value, "u8!0x1") == 0) {
+                                if (std::strcmp(entry.value, "u8!0x0") == 0 || std::strcmp(entry.value, "u8!0") == 0) {
+                                    storage_ctx.flags[0] &= ~secmon::SecureMonitorConfigurationFlag_ForceEnableUsb30;
+                                } else if (std::strcmp(entry.value, "u8!0x1") == 0 || std::strcmp(entry.value, "u8!1") == 0) {
                                     storage_ctx.flags[0] |= secmon::SecureMonitorConfigurationFlag_ForceEnableUsb30;
                                 }
                             }
