@@ -1,9 +1,9 @@
 
-# Ryazhenka 8.1.6
+# Ryazhenka 8.1.7
 
-Ryazhenka 8.1.6 is based on the official Atmosphère 1.12.3 release
+Ryazhenka 8.1.7 is based on the official Atmosphère 1.12.3 release
 (`48d32d17722d8d5785a9e35f4fdaf66df88a06a2`), including support for Horizon OS up to 23.6.0.
-The custom splash screen and `HOS|RYZ v8.1.6|E` / `HOS|RYZ v8.1.6|S`
+The custom splash screen and `HOS|RYZ v8.1.7|E` / `HOS|RYZ v8.1.7|S`
 version display are preserved. The internal Atmosphère version stays at 1.12.3.
 
 The Ryazhenka display version is defined in
